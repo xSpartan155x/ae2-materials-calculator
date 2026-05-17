@@ -4,6 +4,12 @@ import { ITEM_LABELS } from '../data/items';
 import { calculateMaterials } from '../utils/calculator';
 import ItemSlot from './ItemSlot';
 
+function getStackSize(item: number) {
+  if (item === 64) return '1 stack';
+  if (item > 64) return `${Math.floor(item / 64)} stacks + ${item % 64}`;
+  return item;
+}
+  
 export default function Calculator() {
   const [quantities, setQuantities] = useState<Record<string, number>>(
     Object.fromEntries(CRAFTABLE_OUTPUTS.map((k) => [k, 0]))
@@ -92,7 +98,7 @@ export default function Calculator() {
                   <div className="flex-1">
                     <span className="mc-text text-[#ccc] text-xs">{ITEM_LABELS[item] ?? item}</span>
                   </div>
-                  <span className="mc-text text-[#ffd700] text-xs font-bold">×{times}</span>
+                  <span className="mc-text text-[#ffd700] text-xs font-bold">×{getStackSize(times)}</span>
                   <RecipeTypeBadge item={item} />
                 </div>
               ))}
@@ -120,7 +126,7 @@ export default function Calculator() {
                       <span className="mc-text text-[#ccc] text-xs">{ITEM_LABELS[item] ?? item}</span>
                     </div>
                     <span className="mc-count-lg mc-text text-[#55ff55] text-sm font-bold">
-                      ×{qty}
+                      ×{getStackSize(qty)}
                     </span>
                   </div>
                 ))}
