@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================== Minecraft UI System ===================== */
+
+.mc-text {
+  font-family: 'VT323', 'Press Start 2P', monospace;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.03em;
+}
+
+/* Background */
+.mc-bg {
+  background-color: #1a1a1a;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 31px,
+    rgba(255, 255, 255, 0.02) 31px,
+    rgba(255, 255, 255, 0.02) 32px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 31px,
+    rgba(255, 255, 255, 0.02) 31px,
+    rgba(255, 255, 255, 0.02) 32px
+  );
+}
+
+/* Header */
+.mc-header {
+  background-color: #0d0d0d;
+  border-bottom: 2px solid #3a3a3a;
+  box-shadow: 0 4px 0 #111, inset 0 -1px 0 #555;
+}
+
+/* Card panels */
+.mc-card {
+  background-color: #2d2d2d;
+  border: 2px solid #1a1a1a;
+  border-right-color: #555;
+  border-bottom-color: #555;
+  border-left-color: #1a1a1a;
+  border-top-color: #1a1a1a;
+  box-shadow:
+    inset 1px 1px 0 #444,
+    inset -1px -1px 0 #111,
+    2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Item slot — classic Minecraft inventory slot */
+.mc-slot {
+  background-color: #8B8B8B;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #373737 #FFFFFF #FFFFFF #373737;
+  box-shadow: inset 1px 1px 0 #373737, inset -1px -1px 0 #fff4;
+  position: relative;
+}
+
+.mc-slot:hover {
+  background-color: #a0a0a0;
+  border-color: #555 #ddd #ddd #555;
+}
+
+/* Crafting background */
+.mc-crafting-bg {
+  background-color: #5a5a5a;
+  border: 2px solid #333;
+  box-shadow: inset 1px 1px 0 #222, inset -1px -1px 0 #777;
+}
+
+/* Inscriber background */
+.mc-inscriber-bg {
+  background-color: #4a4a4a;
+  border: 2px solid #2a2a2a;
+  box-shadow: inset 1px 1px 0 #222, inset -1px -1px 0 #666;
+}
+
+/* Smelting background */
+.mc-smelting-bg {
+  background-color: #3a3a3a;
+  border: 2px solid #222;
+  box-shadow: inset 1px 1px 0 #1a1a1a, inset -1px -1px 0 #555;
+}
+
+/* Count text overlay on slots */
+.mc-count {
+  font-family: 'VT323', monospace;
+  font-size: 11px;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.mc-count-lg {
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Buttons */
+.mc-btn {
+  background-color: #5a5a5a;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #888 #333 #333 #888;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #000;
+  transition: filter 0.1s;
+  user-select: none;
+}
+
+.mc-btn:hover {
+  filter: brightness(1.2);
+}
+
+.mc-btn:active {
+  border-color: #333 #888 #888 #333;
+  filter: brightness(0.9);
+}
+
+.mc-btn-secondary {
+  background-color: #444;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #666 #222 #222 #666;
+  font-family: 'VT323', monospace;
+  color: #ccc;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.mc-btn-secondary:hover {
+  filter: brightness(1.2);
+}
+
+/* Input */
+.mc-input {
+  background-color: #1a1a1a;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #333 #666 #666 #333;
+  color: #fff;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  outline: none;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+.mc-input:focus {
+  border-color: #8ab #aef #aef #8ab;
+  box-shadow: 0 0 4px rgba(100, 200, 255, 0.2);
+}
+
+.mc-input::-webkit-inner-spin-button,
+.mc-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+/* Tabs */
+.mc-tab {
+  font-family: 'VT323', monospace;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.1s, color 0.1s;
+  letter-spacing: 0.05em;
+}
+
+.mc-tab-active {
+  color: #ffd700;
+  border-bottom-color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.mc-tab-inactive {
+  color: #888;
+}
+
+.mc-tab-inactive:hover {
+  color: #bbb;
+  border-bottom-color: #555;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
